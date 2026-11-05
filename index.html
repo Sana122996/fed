@@ -393,6 +393,7 @@
             {"month": 10,"year": "2010年","change": "1.54%","reason": "USDA下调美豆产量预估"},
             {"month": 10,"year": "2009年","change": "2.99%","reason": "USDA公布的美豆产量预估低于预期"},
             {"month": 10,"year": "2008年","change": "-7.14%","reason": "USDA上调美豆产量预估"},
+            {"month": 11,"year": "2025年","change": "-2.05","reason": "美豆单产如期下调，新作出口预估调降"},
             {"month": 11,"year": "2024年","change": "0.44%","reason": "USDA超预期下调24/25年度美豆单产导致产量大幅下调"},
             {"month": 11,"year": "2023年","change": "-1.40%","reason": "美国农业部（USDA）意外上调美豆单产和产量"},
             {"month": 11,"year": "2022年","change": "-2.05%","reason": "因美国农业部（USDA）略微上调了大豆单产和产量预估"},
@@ -544,7 +545,7 @@
         ]);
         // 本次新增的历史记录：仅在旧缓存缺少时补入，不覆盖用户后续修改。
         const USDA_NEW_BUILTIN_KEYS = new Set([
-            "10|2024年", "10|2025年"
+            "10|2024年", "10|2025年", "11|2025年"
         ]);
 
         function loadUsdaData() {
