@@ -409,6 +409,7 @@
             {"month": 11,"year": "2012年","change": "-2.98%","reason": "因美国农业部(USDA)美国大豆幅度，且高于市场预期"},
             {"month": 11,"year": "2011年","change": "-1.62%","reason": "欧元区债务危机担忧加剧，压制了因美国农业部(USDA) 供需报告带来的利多影响"},
             {"month": 11,"year": "2010年","change": "4.26%","reason": "因美国农业部（USDA）意外下调美国大豆单产预估"},
+            {"month": 12,"year": "2025年","change": "-0.55%","reason": "美豆种植面积、单产、产量、出口量均维持不变，期末库存仍为2.9亿蒲式耳，略低于市场预期的3亿蒲式耳，报告偏中性。"},
             {"month": 12,"year": "2024年","change": "0.03%","reason": "美国玉米出口增加，期末库存下调，美玉米走强带动美豆走强。总体来看，大豆报告偏中性"},
             {"month": 12,"year": "2023年","change": "-0.32%","reason": "USDA对于巴西旧作大豆产量再上修，致全球23/24年度大豆库存降幅不及市场预期"},
             {"month": 12,"year": "2022年","change": "-0.27%","reason": "USDA对2022/23年度全球大豆产量和出口进行上调，带动全球大豆供应上调"},
@@ -545,7 +546,7 @@
         ]);
         // 本次新增的历史记录：仅在旧缓存缺少时补入，不覆盖用户后续修改。
         const USDA_NEW_BUILTIN_KEYS = new Set([
-            "10|2024年", "10|2025年", "11|2025年"
+            "10|2024年", "10|2025年", "11|2025年", "12|2025年"
         ]);
 
         function loadUsdaData() {
@@ -571,7 +572,7 @@
                 mergedByKey.set(`${parseInt(item.month)}|${item.year}`, item);
             });
 
-            // 保留原有强制迁移逻辑，并为旧缓存补齐新增的10月数据。
+            // 保留原有强制迁移逻辑，并为旧缓存补齐新增的历史数据。
             usdaData.forEach(item => {
                 if (!item || item.month == null || !item.year) return;
                 const key = `${parseInt(item.month)}|${item.year}`;
